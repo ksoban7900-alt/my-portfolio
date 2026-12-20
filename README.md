@@ -1,18 +1,23 @@
-# Khan Soban — Updated IT Internship Portfolio
+# Khan Soban — Portfolio
 
-A responsive portfolio built with HTML, CSS and JavaScript.
+A responsive personal portfolio highlighting my experience coordinating interior projects, my education in IT and my developing web skills.
 
-## Run locally
+## View locally
 1. Open this folder in Visual Studio Code.
-2. Open `index.html` in Chrome, or use the Live Server extension.
-3. Edit `index.html` whenever your skills, education or projects change.
+2. Open `index.html` in a browser, or use the Live Server extension.
 
-## Profile links
+## Portfolio sections
+- About and education
+- Project management and site supervision experience
+- Portfolio website and residential interior fit-out projects
+- Practical skills and contact links
+
+## Built with
+- HTML
+- CSS
+- JavaScript
+
+## Profile
 - GitHub: https://github.com/ksoban7900-alt
 
-## Before applying
-- Add links to completed technical projects and their GitHub repositories.
-- Add your LinkedIn profile if you have one.
-- Check that your contact details are correct before publishing.
-- The Interior Design course is shown as currently enrolled, not completed.
-- GNCI is not included in the resume or portfolio.
+The portfolio is a work in progress. Details such as dates and roles not confirmed in my resume are intentionally left out.

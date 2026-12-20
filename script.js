@@ -1,48 +1,35 @@
-
-// MOBILE NAVIGATION
-
-const menuBtn = document.getElementById("menu-btn");
+const menuButton = document.getElementById("menu-btn");
 const navLinks = document.getElementById("nav-links");
-
-menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
-
-    // Change menu icon
-    if (navLinks.classList.contains("active")) {
-        menuBtn.textContent = "✕";
-    } else {
-        menuBtn.textContent = "☰";
-    }
-});
-
-// CLOSE MENU AFTER CLICKING A LINK
-
-const navItems = document.querySelectorAll(".nav-links a");
-
-navItems.forEach(function (item) {
-    item.addEventListener("click", function () {
-        navLinks.classList.remove("active");
-        menuBtn.textContent = "☰";
-    });
-});
-
-// DARK AND LIGHT THEME
-
-const themeBtn = document.getElementById("theme-btn");
-
-themeBtn.addEventListener("click", function () {
-    document.body.classList.toggle("light-theme");
-
-    if (document.body.classList.contains("light-theme")) {
-        themeBtn.textContent = "☾";
-    } else {
-        themeBtn.textContent = "☀";
-    }
-});
-
-// AUTOMATIC COPYRIGHT YEAR
-
+const themeButton = document.getElementById("theme-btn");
 const year = document.getElementById("year");
 
-year.textContent = new Date().getFullYear();
+function closeMenu() {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    navLinks.classList.remove("is-open");
+}
 
+menuButton.addEventListener("click", function () {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+    navLinks.classList.toggle("is-open", !isOpen);
+});
+
+navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+themeButton.addEventListener("click", function () {
+    const isDark = document.body.classList.toggle("dark-theme");
+    themeButton.setAttribute("aria-pressed", String(isDark));
+    themeButton.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+});
+
+year.textContent = new Date().getFullYear();
